@@ -1,0 +1,44 @@
+<!-- Container principal do quadro Kanban, organizando as colunas em flexbox -->
+<div class="board">
+  <!-- Coluna "A Fazer": lista de tarefas pendentes -->
+  <div class="column" cdkDropList [cdkDropListData]="todo" [cdkDropListConnectedTo]="[doingList, doneList]"
+    (cdkDropListDropped)="drop($event)" #todoList="cdkDropList">
+    <h2>A Fazer</h2>
+    <!-- Seção para adicionar nova tarefa -->
+    <div class="add-task-container">
+      <!-- Campo de entrada para o texto da nova tarefa, ligado ao modelo newTaskText -->
+      <input [(ngModel)]="newTaskText" placeholder="Digite uma nova tarefa..." (keyup.enter)="addTask()">
+      <!-- Botão para adicionar a tarefa -->
+      <button (click)="addTask()">+ Adicionar</button>
+    </div>
+    <!-- Lista de tarefas na coluna, com drag habilitado -->
+    <div class="task-card" *ngFor="let task of todo; let i = index" cdkDrag>
+      {{ task.text }} <!-- Exibe o texto da tarefa -->
+      <!-- Botão para deletar a tarefa, visível ao passar o mouse -->
+      <button class="delete-btn" (click)="deleteTask(task.id)">×</button>
+    </div>
+  </div>
+
+  <!-- Coluna "Fazendo": tarefas em andamento -->
+  <div class="column" cdkDropList [cdkDropListData]="doing" [cdkDropListConnectedTo]="[todoList, doneList]"
+    (cdkDropListDropped)="drop($event)" #doingList="cdkDropList">
+    <h2>Fazendo</h2>
+    <!-- Lista de tarefas em andamento -->
+    <div class="task-card" *ngFor="let task of doing; let i = index" cdkDrag>
+      {{ task.text }}
+      <button class="delete-btn" (click)="deleteTask(task.id)">×</button>
+    </div>
+  </div>
+
+  <!-- Coluna "Feito": tarefas concluídas -->
+  <div class="column" cdkDropList [cdkDropListData]="done" [cdkDropListConnectedTo]="[todoList, doingList]"
+    (cdkDropListDropped)="drop($event)" #doneList="cdkDropList">
+    <h2>Feito</h2>
+    <!-- Lista de tarefas concluídas -->
+    <div class="task-card" *ngFor="let task of done; let i = index" cdkDrag>
+      {{ task.text }}
+      <button class="delete-btn" (click)="deleteTask(task.id)">×</button>
+    </div>
+  </div>
+</div>
+

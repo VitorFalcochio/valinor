@@ -1,0 +1,125 @@
+
+/* 
+Estilização do css, básico sem muitos detalhes porém funcional 
+*/
+
+/* Estilos para o container principal do quadro Kanban */
+.board {
+  display: flex; /* Layout flexível para organizar as colunas lado a lado */
+  gap: 16px; /* Espaçamento entre as colunas */
+  padding: 16px; /* Espaçamento interno */
+}
+
+/* Estilos para cada coluna do Kanban */
+.column {
+  flex: 1; /* Cada coluna ocupa espaço igual */
+  min-height: 300px; /* Altura mínima para evitar colapso */
+  background-color: #ffffff; /* Fundo branco */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra sutil para profundidade */
+  border-radius: 8px; /* Bordas arredondadas */
+  padding: 16px; /* Espaçamento interno */
+}
+
+/* Estilos para os títulos das colunas */
+.column h2 {
+  margin-top: 0; /* Remove margem superior */
+}
+
+/* Estilos gerais para elementos dentro das colunas (não usado diretamente) */
+.column div {
+  background-color: white; /* Fundo branco */
+  margin-bottom: 8px; /* Espaçamento inferior */
+  padding: 8px; /* Espaçamento interno */
+  border-radius: 4px; /* Bordas arredondadas */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Sombra leve */
+  cursor: move; /* Cursor de movimento para indicar drag */
+}
+
+/* Estilos para o preview do item sendo arrastado */
+.cdk-drag-preview {
+  box-sizing: border-box; /* Inclui padding e border no cálculo de tamanho */
+  border-radius: 4px; /* Bordas arredondadas */
+  box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), /* Sombra para destacar */
+              0 8px 10px 1px rgba(0, 0, 0, 0.14),
+              0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Estilos para o placeholder onde o item será solto */
+.cdk-drag-placeholder {
+  opacity: 0.4; /* Transparência para indicar posição */
+}
+
+/* Animação para itens sendo animados durante o drag */
+.cdk-drag-animating {
+  transition: transform 300ms cubic-bezier(0, 0, 0.2, 1); /* Transição suave */
+}
+
+/* Estilos para a coluna quando está sendo arrastada */
+.column.cdk-drop-list-dragging .cdk-drag {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1); /* Transição para itens restantes */
+}
+
+/* Container para adicionar nova tarefa */
+.add-task-container {
+  display: flex; /* Layout flexível para input e botão */
+  gap: 8px; /* Espaçamento entre elementos */
+  margin-bottom: 15px; /* Espaçamento inferior */
+}
+
+/* Estilos para o campo de entrada */
+.add-task-container input {
+  flex: 1; /* Ocupa espaço restante */
+  padding: 8px; /* Espaçamento interno */
+  border: 1px solid #ccc; /* Borda cinza */
+  border-radius: 4px; /* Bordas arredondadas */
+  outline: none; /* Remove outline padrão */
+}
+
+/* Estilos para o botão de adicionar */
+.add-task-container button {
+  padding: 8px 12px; /* Espaçamento interno */
+  background-color: #007bff; /* Fundo azul */
+  color: white; /* Texto branco */
+  border: none; /* Sem borda */
+  border-radius: 4px; /* Bordas arredondadas */
+  cursor: pointer; /* Cursor de ponteiro */
+  transition: background 0.2s; /* Transição suave para hover */
+}
+
+/* Hover para o botão */
+.add-task-container button:hover {
+  background-color: #0056b3; /* Azul mais escuro no hover */
+}
+
+/* Estilos para os cards das tarefas */
+.task-card {
+  display: flex; /* Layout flexível para texto e botão */
+  justify-content: space-between; /* Espaça elementos */
+  align-items: center; /* Alinha verticalmente */
+  position: relative; /* Para posicionamento do botão */
+  /* Outros estilos herdados */
+}
+
+/* Botão de deletar, invisível por padrão */
+.delete-btn {
+  background: transparent; /* Fundo transparente */
+  border: none; /* Sem borda */
+  color: #ff4d4d; /* Vermelho para indicar exclusão */
+  font-size: 20px; /* Tamanho grande */
+  font-weight: bold; /* Negrito */
+  cursor: pointer; /* Cursor de ponteiro */
+  padding: 0 5px; /* Espaçamento lateral */
+  opacity: 0; /* Invisível */
+  transition: opacity 0.2s; /* Transição suave */
+}
+
+/* Mostra o botão ao passar o mouse no card */
+.task-card:hover .delete-btn {
+  opacity: 1; /* Visível */
+}
+
+/* Hover para o botão de deletar */
+.delete-btn:hover {
+  color: #ffffff; /* Branco no hover */
+  transform: scale(1.2); /* Aumenta ligeiramente */
+}
